@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a110d">
+<title>HITU AI — Image Studio</title>
+<style>
+:root{--bg:#1a110d;--panel:#241a14;--panel2:#30231b;--line:#49372b;--muted:#b6a294;--text:#f5e9dc;--orange:#ef9b67;--orange2:#e7834e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3a2418 0%,var(--bg) 48%);color:var(--text);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:900px;margin:auto;padding:24px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 48px}
+.brand{display:flex;gap:12px;align-items:center;font-family:Georgia,serif;font-size:34px;font-weight:bold}.logo{width:46px;height:46px;border:1px solid #a66e48;border-radius:50%;display:grid;place-items:center;color:var(--orange);font-size:24px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:9px 14px;color:var(--muted);font-size:13px}
+h1{font: bold clamp(36px,7vw,52px) Georgia,serif;margin:0 0 8px}.sub{color:var(--muted);font-size:18px;margin-bottom:28px}
+.status{font-size:13px;color:var(--muted);margin:0 0 16px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d88b58;margin-right:7px}
+.panel{background:rgba(38,28,21,.94);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 16px 55px #0003}
+textarea{width:100%;min-height:145px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font:18px/1.6 inherit;font-family:inherit}
+textarea::placeholder{color:#9d8b7c}.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+button,.upload{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 16px;border-radius:30px;font:inherit;cursor:pointer}
+button:hover,.upload:hover{border-color:var(--orange);color:var(--orange)}input[type=file]{display:none}
+.section{margin:28px 4px 12px;font-weight:650;color:#d8c4b2}.ratios{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ratio{border-radius:20px;padding:14px 6px;text-align:center;color:var(--muted);background:var(--panel);border:1px solid var(--line);cursor:pointer}
+.ratio b{display:block;font-size:22px;margin-bottom:5px;color:#d6bba5}.ratio.active{border:1px solid var(--orange);color:var(--orange);background:#382319}
+.generate{width:100%;margin-top:28px;padding:18px;border:0;border-radius:50px;background:linear-gradient(100deg,#f4ae7d,#e98552);color:#321b10;font-size:21px;font-weight:750;box-shadow:0 10px 28px #d9794540}
+.generate:disabled{opacity:.55;cursor:wait}.note{color:var(--muted);font-size:12px;line-height:1.55;margin:14px 4px}
+.result{margin-top:24px;display:none}.result img{width:100%;max-height:750px;object-fit:contain;border-radius:18px;background:#100c09}.result-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.thumb{border-radius:16px;overflow:hidden;background:var(--panel2);border:1px solid var(--line);cursor:pointer}.thumb img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.thumb p{font-size:12px;color:var(--muted);padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+footer{text-align:center;color:#867568;font-size:12px;margin-top:35px}
+@media(max-width:600px){.wrap{padding:18px 14px 40px}.top{margin-bottom:38px}.panel{padding:16px;border-radius:23px}.ratios{gap:6px}.ratio{font-size:12px;padding:12px 2px}.gallery{grid-template-columns:repeat(2,1fr)}.brand{font-size:29px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand"><div class="logo">✦</div>Hitu</div><div class="pill">✦ AI IMAGE STUDIO</div></header>
+<h1>Selamat datang</h1><div class="sub">Satu kalimat, satu gambar.</div>
+<div class="status" id="connection"><span class="dot"></span>Memeriksa koneksi AI…</div>
+<section class="panel">
+<textarea id="prompt" maxlength="1800" placeholder="Contoh: Potret editorial sinematik seorang wanita dewasa fiktif di pantai saat golden hour, busana elegan, pencahayaan lembut…"></textarea>
+<div class="tools">
+<label class="upload" for="image">▧ Unggah foto</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+<button id="clear">Hapus foto</button><span id="filename" style="color:var(--muted);font-size:12px"></span>
+</div>
+<div class="section">Rasio gambar</div>
+<div class="ratios">
+<div class="ratio active" data-ratio="1:1"><b>▢</b>1:1</div>
+<div class="ratio" data-ratio="3:4"><b>▯</b>3:4</div>
+<div class="ratio" data-ratio="4:3"><b>▱</b>4:3</div>
+<div class="ratio" data-ratio="9:16"><b>▯</b>9:16</div>
+<div class="ratio" data-ratio="16:9"><b>▱</b>16:9</div>
+</div>
+<button class="generate" id="generate">✦ Buat gambar</button>
+<div class="note">Gunakan deskripsi yang jelas. Mode unggah foto menggunakan gambar sebagai referensi komposisi. Hanya untuk subjek dewasa fiktif dan karya non-eksplisit; jangan unggah foto orang lain tanpa izin.</div>
+</section>
+<section class="result" id="result"><div class="section">Hasil gambar</div><img id="output" alt="Hasil gambar AI"><div class="result-actions"><button id="download">Unduh gambar</button><button id="again">Buat lagi</button></div></section>
+<div class="section" style="display:flex;justify-content:space-between;margin-top:34px"><span>Karya terbaru</span><button id="refresh" style="padding:5px 12px;font-size:12px">Muat ulang</button></div>
+<div class="gallery" id="gallery"><div class="note">Belum ada gambar. Hasil generasi akan muncul di sini.</div></div>
+<footer>HITU AI · Powered by ComfyUI + Stable Diffusion XL · Berjalan di perangkat/server Anda</footer>
+</main>
+<script>
+let ratio='1:1', currentUrl='';
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.ratio').forEach(el=>el.onclick=()=>{document.querySelectorAll('.ratio').forEach(x=>x.classList.remove('active'));el.classList.add('active');ratio=el.dataset.ratio});
+$('image').onchange=()=>{$('filename').textContent=$('image').files[0]?.name||''};
+$('clear').onclick=()=>{$('image').value='';$('filename').textContent=''};
+async function health(){try{let r=await fetch('/api/health'),d=await r.json();$('connection').innerHTML='<span class="dot" style="background:'+(d.ok?'#79bd83':'#dc805c')+'"></span>'+(d.ok?'AI terhubung · '+d.checkpoint:'ComfyUI belum terhubung — lihat README untuk menjalankannya')}catch(e){$('connection').textContent='Server belum siap'}}
+async function generate(){
+ const prompt=$('prompt').value.trim();if(!prompt){alert('Tulis prompt terlebih dahulu.');return}
+ const btn=$('generate');btn.disabled=true;btn.textContent='⏳ Sedang membuat gambar…';
+ try{
+  let fd=new FormData();fd.append('prompt',prompt);fd.append('ratio',ratio);
+  const file=$('image').files[0];if(file)fd.append('image',file);
+  let r=await fetch('/api/generate',{method:'POST',body:fd});let d=await r.json();
+  if(!r.ok)throw new Error(d.detail||'Gagal memulai generasi');
+  await poll(d.prompt_id);
+ }catch(e){alert(e.message)}finally{btn.disabled=false;btn.textContent='✦ Buat gambar'}
+}
+async function poll(id){
+ const btn=$('generate');btn.textContent='⏳ Merender gambar…';
+ for(let i=0;i<240;i++){
+  await new Promise(r=>setTimeout(r,2000));
+  let r=await fetch('/api/status/'+id),d=await r.json();
+  if(!r.ok)throw new Error(d.detail||'Gagal memeriksa status');
+  if(d.status==='complete'&&d.images?.length){
+   const im=d.images[0];currentUrl='/api/image?filename='+encodeURIComponent(im.filename)+'&subfolder='+encodeURIComponent(im.subfolder||'')+'&type='+encodeURIComponent(im.type||'output');
+   $('output').src=currentUrl+'#'+Date.now();$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});loadHistory();return;
+  }
+ }
+ throw new Error('Proses terlalu lama. Periksa ComfyUI dan coba lagi.');
+}
+$('generate').onclick=generate;$('again').onclick=generate;
+$('download').onclick=()=>{if(!currentUrl)return;let a=document.createElement('a');a.href=currentUrl;a.download='hitu-ai.png';a.click()};
+$('refresh').onclick=loadHistory;
+async function loadHistory(){
+ try{let r=await fetch('/api/history'),items=await r.json();let g=$('gallery');g.innerHTML='';
+ if(!items.length){g.innerHTML='<div class="note">Belum ada gambar. Hasil generasi akan muncul di sini.</div>';return}
+ items.forEach(x=>{let u='/api/image?filename='+encodeURIComponent(x.image.filename)+'&subfolder='+encodeURIComponent(x.image.subfolder||'')+'&type='+encodeURIComponent(x.image.type||'output');let el=document.createElement('div');el.className='thumb';let im=document.createElement('img');im.src=u;let p=document.createElement('p');p.textContent='Hasil AI';el.append(im,p);el.onclick=()=>{currentUrl=u;$('output').src=u;$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'})};g.append(el)});
+ }catch(e){}
+}
+health();loadHistory();
+</script></body></html>
