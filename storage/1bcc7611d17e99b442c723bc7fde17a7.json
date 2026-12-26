@@ -1,0 +1,1611 @@
+{
+  "name": "Ikyy Api's",
+  "version": "",
+  "description": "Simple and Easy-to-Use API Documentation",
+  "header": {
+    "status": "Online!",
+    "imageSrc": [
+      "https://files.catbox.moe/mzwmch.mp4"
+    ],
+    "imageSize": {
+      "mobile": "80%",
+      "tablet": "40%",
+      "desktop": "40%"
+    }
+  },
+  "apiSettings": {
+    "creator": "Ikyy-Officiall",
+    "apikey": [
+      "kyzz",
+      "Ikyyzx"
+    ]
+  },
+  "links": [
+    {
+      "name": "Telegram",
+      "url": "https://t.me/ikyyxraz"
+    },
+    {
+      "name": "Contact Me",
+      "url": "https://t.me/IkyyExecutive"
+    }
+  ],
+  "categories": [
+    {
+      "name": "AI",
+      "items": [
+        {
+          "name": "Google Gemma AI",
+          "desc": "Google Gemma AI via GPTAnon",
+          "path": "/ai/google-gemma?text=&sessionId="
+        },
+        {
+          "name": "AI 4Chat",
+          "desc": "AI 4Chat (Text Generation)",
+          "path": "/ai/ai4chat/chat?apikey=&question="
+        },
+        {
+          "name": "Cici AI",
+          "desc": "CiciAI (Dola)",
+          "path": "/ai/cici?prompt="
+        },
+        {
+          "name": "QuilBot AI",
+          "desc": "QuilBot Apps Chat",
+          "path": "/ai/quilbot?prompt="
+        },
+        {
+          "name": "Gemini AI",
+          "desc": "Gemini Chat AI By Google",
+          "path": "/ai/gemini?text=&sessionsId="
+        },
+        {
+          "name": "Z.AI",
+          "desc": "Chat z.ai",
+          "path": "/ai/zai?prompt="
+        },
+        {
+          "name": "Public AI",
+          "desc": "Public AI",
+          "path": "/ai/publicai?apikey=&q="
+        },
+        {
+          "name": "Qwen AI",
+          "desc": "Qwen Chat AI",
+          "path": "/ai/qwen?prompt="
+        },
+        {
+          "name": "Unlimited AI",
+          "desc": "Unlimited Chat  AI",
+          "path": "/ai/unliai?teks="
+        },
+        {
+          "name": "Perplexity AI",
+          "desc": "AI Perplexity",
+          "path": "/ai/perplexity?query="
+        },
+        {
+          "name": "ZeroGpt AI",
+          "desc": "AI ZeroGpt Models",
+          "path": "/ai/zerogpt?q="
+        },
+        {
+          "name": "ChatGpt AI",
+          "desc": "AI ChatGpt",
+          "path": "/ai/gpt-5-mini?question="
+        },
+        {
+          "name": "AI 4Chat",
+          "desc": "AI 4Chat (Generate Image)",
+          "path": "/ai/ai4chat/image?apikey=&prompt=&ratio="
+        },
+        {
+          "name": "Bard-img Chat",
+          "desc": "AI Bard Image - Chat",
+          "path": "/ai/bardimg?url=&text="
+        },
+        {
+          "name": "MetaAI",
+          "desc": "AI MetaAI",
+          "path": "/ai/metaai?prompt="
+        }
+      ]
+    },
+    {
+      "name": "Image Generator",
+      "items": [
+        {
+          "name": "Gemini Flash Edit",
+          "desc": "Gemini Flash Editor Image",
+          "path": "/edit/gemini-flash?prompt=&url="
+        },
+        {
+          "name": "Flux Kontext",
+          "desc": "Flux Kontext Editor Image",
+          "path": "/edit/fluxkontext?prompt=&url="
+        },
+        {
+          "name": "Flux 2 Pro",
+          "desc": "Flux 2 Pro Editor Image",
+          "path": "/edit/flux2pro?prompt=&url="
+        },
+        {
+          "name": "Photiu ( Text2Image )",
+          "desc": "text to img",
+          "path": "/ai/photiu?prompt="
+        },
+        {
+          "name": "Sora ( Text2Image )",
+          "desc": "text to img",
+          "path": "/ai/text2img?apikey=&text="
+        },
+        {
+          "name": "Text2Speech Video",
+          "desc": "Mengubah Gambar Menjadi Speech",
+          "path": "/edit/speech-text-image?url=&text="
+        },
+        {
+          "name": "Image To Video",
+          "desc": "image to Video Generate",
+          "path": "/tools/image-to-video?url=&prompt="
+        },
+        {
+          "name": "Text2Video Grok",
+          "desc": "text to Video Generate",
+          "path": "/ai/GrokVideo?prompt="
+        },
+        {
+          "name": "Face-Swap",
+          "desc": "Mengubah Wajah 1 Ke Wajah 2",
+          "path": "/edit/faceswap?url1=&url2="
+        },
+        {
+          "name": "Jadi Botak",
+          "desc": "Mengubah Foto Menjadi Botak ( Hapus Rambut )",
+          "path": "/edit/tobotak?url="
+        },
+        {
+          "name": "Jadi Anime",
+          "desc": "Mengubah Foto Menjadi Anime",
+          "path": "/edit/jadianime?url="
+        },
+        {
+          "name": "Jadi Gta",
+          "desc": "Mengubah Foto Menjadi GTA",
+          "path": "/edit/jadigta?url="
+        },
+        {
+          "name": "Jadi Hijab",
+          "desc": "Mengubah Foto Menjadi Hijab",
+          "path": "/edit/jadihijab?url="
+        },
+        {
+          "name": "Jadi Hitam",
+          "desc": "Mengubah Wajah Menjadi Hitam",
+          "path": "/edit/jadihitam?url="
+        },
+        {
+          "name": "Mewarnai Lukisan",
+          "desc": "Menambah Gambar Bahan Lukisan",
+          "path": "/edit/mewarnai?url="
+        },
+        {
+          "name": "Anime To Realistic",
+          "desc": "Mengubah Gambar Anime Menjadi Realistic",
+          "path": "/edit/anime2real?url="
+        },
+        {
+          "name": "AI Edit Image",
+          "desc": "Mengubah gambar menggunakan multi model",
+          "path": "/edit/ai-edit-img?url=&prompt="
+        },
+        {
+          "name": "Nano Banana v3",
+          "desc": "Editor Image",
+          "path": "/edit/nanobananav3?prompt=&url="
+        },
+        {
+          "name": "Foto Live Photo iPhone",
+          "desc": "Edit Video To Live Photo",
+          "path": "/tools/fotolive-iphone?url="
+        },
+        {
+          "name": "Foto Live Photo iPhone v2",
+          "desc": "Video To Live Photo MP4 Loop Freeze Unzoom",
+          "innerDesc": "Klip 3 detik, freeze frame terakhir dengan efek unzoom, lalu loop. Param: url (wajib), seconds, freeze, loops.",
+          "path": "/tools/fotolive-iphonev2?url="
+        },
+        {
+          "name": "Nano Banana v2",
+          "desc": "Editor Image",
+          "path": "/edit/nanobananav2?prompt=&url="
+        },
+        {
+          "name": "Nano Banana",
+          "desc": "Editor Image",
+          "path": "/edit/nanobanana?image=&prompt="
+        },
+        {
+          "name": "Remove Clothes",
+          "desc": "Clothes Removed Full",
+          "path": "/edit/remove-clothes?url=&key="
+        },
+        {
+          "name": "Remove Clothes V2",
+          "desc": "Clothes Removed",
+          "path": "/edit/remove-clothesv2?url=&key="
+        },
+        {
+          "name": "GptImage",
+          "desc": "GptImage Generate",
+          "path": "/ai/gptimage?text="
+        },
+        {
+          "name": "Raphael Edit Image",
+          "desc": "Edit gambar AI via Raphael (Seedream 3.5)",
+          "innerDesc": "Edit gambar pakai prompt, contoh: ubahkan baju nya menjadi pink. Gambar bisa lewat url atau upload file foto langsung di tester ini. Param aspect opsional, default 9:16.",
+          "path": "/edit/raphael?prompt=&url="
+        }
+      ]
+    },
+    {
+      "name": "AI Tools",
+      "items": [
+        {
+          "name": "Check Error Code",
+          "desc": "Cek Error AI",
+          "innerDesc": "Masukan Code",
+          "path": "/ai/openai?apikey=&text="
+        },
+        {
+          "name": "Fixed Error Code",
+          "desc": "Fixed Error Code Bug/Typo",
+          "innerDesc": "Masukan Code",
+          "path": "/tools/fixerror?code="
+        }
+      ]
+    },
+    {
+      "name": "Games",
+      "items": [
+        {
+          "name": "Tebak Kata",
+          "desc": "games tebakkata",
+          "path": "/games/tebakkata?"
+        },
+        {
+          "name": "Susun Kata",
+          "desc": "games susunkata",
+          "path": "/games/susunkata?"
+        },
+        {
+          "name": "Pilihan Ganda",
+          "desc": "Pilihan Ganda Random",
+          "path": "/games/pilihanganda"
+        }
+      ]
+    },
+    {
+      "name": "Islamic",
+      "items": [
+        {
+          "name": "Niat Sholat",
+          "desc": "Niat Sholat 5 Waktu",
+          "path": "/islamic/niatsholat?sholat="
+        },
+        {
+          "name": "Kisah Nabi",
+          "desc": "tersedia: adam, nuh, ibrahim, musa, muhammad, isa",
+          "path": "/islamic/kisahnabi?nabi="
+        }
+      ]
+    },
+    {
+      "name": "Berita",
+      "items": [
+        {
+          "name": "CNBC Indonesia",
+          "desc": "Berita terbaru dari cnbc",
+          "path": "/news/cnbc"
+        },
+        {
+          "name": "Kementerian Agama",
+          "desc": "Berita terbaru dari kemenag",
+          "path": "/Info/kemenag-shorts?limit=&page="
+        },
+        {
+          "name": "Antara TV",
+          "desc": "Berita Antara TV",
+          "path": "/news/antara"
+        },
+        {
+          "name": "OkeZone Nasional",
+          "desc": "Berita OkeZone Nasional",
+          "path": "/news/okezone"
+        },
+        {
+          "name": "Kompas News",
+          "desc": "Berita terbaru dari Kompas",
+          "path": "/news/kompas"
+        },
+        {
+          "name": "Detik News",
+          "desc": "Berita terbaru dari Detik",
+          "path": "/beritaa/detik"
+        },
+        {
+          "name": "CNN Indonesia",
+          "desc": "Berita terbaru dari CNN Indonesia",
+          "path": "/berita/cnn"
+        },
+        {
+          "name": "Tribun News",
+          "desc": "Berita terbaru dari Tribun News",
+          "path": "/berita/tribun"
+        },
+        {
+          "name": "Google News",
+          "desc": "Berita dari Google News (Indonesia)",
+          "path": "/berita/google-news"
+        },
+        {
+          "name": "Berita JKT48",
+          "desc": "Berita info JKT48",
+          "path": "/berita/jkt48"
+        }
+      ]
+    },
+    {
+      "name": "Downloader",
+      "items": [
+        {
+          "name": "Instagram V2",
+          "desc": "Instagram video downloader",
+          "innerDesc": "Masukan link reel instagram",
+          "path": "/download/igv2?url="
+        },
+        {
+          "name": "Instagram All",
+          "desc": "Instagram video downloader aio",
+          "innerDesc": "Masukan link instagram",
+          "path": "/download/igall?url="
+        },
+        {
+          "name": "Instagram",
+          "desc": "Instagram video downloader",
+          "innerDesc": "Masukan link reel instagram",
+          "path": "/download/instagram?apikey=&query="
+        },
+        {
+          "name": "AIO",
+          "desc": "All in downloader",
+          "path": "/download/all-in-one?url="
+        },
+        {
+          "name": "Snack Video",
+          "desc": "Snack Video downloader",
+          "path": "/download/snackvideo?url="
+        },
+        {
+          "name": "Apple Music",
+          "desc": "Apple Music downloader",
+          "path": "/download/applemusic?url="
+        },
+        {
+          "name": "Capcut Download",
+          "desc": "Capcut downloader Video",
+          "path": "/download/capcut?url="
+        },
+        {
+          "name": "Lahelu Download",
+          "desc": "lahelu downloader",
+          "path": "/download/lahelu?link="
+        },
+        {
+          "name": "Google Drive",
+          "desc": "gdrive downloader",
+          "path": "/download/gdrive?url="
+        },
+        {
+          "name": "Shopee Video Reels",
+          "desc": "Video Reels downloader",
+          "path": "/download/shopeevid?url="
+        },
+        {
+          "name": "Twitter",
+          "desc": "Twitter downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/twitterdl?apikey=&url="
+        },
+        {
+          "name": "Pinterest",
+          "desc": "Pinterest downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/pindl?url="
+        },
+        {
+          "name": "Spotify",
+          "desc": "Spotify downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/spotifydl?url="
+        },
+        {
+          "name": "Spotify Downloader V2",
+          "desc": "Spotify Downloader Fast Full Metadata (spotifydown)",
+          "innerDesc": "Masukan url spotify",
+          "path": "/download/spotifydlv2?url="
+        },
+        {
+          "name": "Dramabox Download",
+          "desc": "Dramabox Support Episode All",
+          "innerDesc": "Masukan url",
+          "path": "/download/dramabox?url="
+        },
+        {
+          "name": "Douyin",
+          "desc": "Douyin downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/douyin?apikey=&url="
+        },
+        {
+          "name": "UC Browser",
+          "desc": "UC Browser video downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/ucbrowser?url="
+        },
+        {
+          "name": "Videy",
+          "desc": "Videy video downloader",
+          "innerDesc": "Masukan url",
+          "path": "/download/videy?url="
+        },
+        {
+          "name": "JadwalSholat",
+          "desc": "JadwalList",
+          "innerDesc": "Masukan kota",
+          "path": "/download/jadwalsholat?apikey=&kota="
+        },
+        {
+          "name": "Tiktokv4",
+          "desc": "TikTok video downloader",
+          "innerDesc": "Masukan link video tiktok",
+          "path": "/download/tiktokv4?url="
+        },
+        {
+          "name": "Tiktokv3",
+          "desc": "TikTok video downloader",
+          "innerDesc": "Masukan link video tiktok",
+          "path": "/download/tiktokv3?url="
+        },
+        {
+          "name": "Tiktokv2",
+          "desc": "TikTok video downloader",
+          "innerDesc": "Masukan link video tiktok",
+          "path": "/download/tiktokkv2?url="
+        },
+        {
+          "name": "Tiktok",
+          "desc": "TikTok video downloader",
+          "innerDesc": "Masukan link video tiktok",
+          "path": "/download/tiktok?apikey=&query="
+        },
+        {
+          "name": "YouTube Shorts",
+          "desc": "downloader YouTube Shorts",
+          "innerDesc": "Masukan link url",
+          "path": "/download/yt-shorts?url="
+        },
+        {
+          "name": "Ytmp3",
+          "desc": "downloader YouTube mp3",
+          "innerDesc": "Masukan link url",
+          "path": "/download/ytmp3?url="
+        },
+        {
+          "name": "Ytmp4",
+          "desc": "downloader YouTube mp4",
+          "innerDesc": "Masukan link url",
+          "path": "/download/ytmp4?q="
+        },
+        {
+          "name": "Terabox",
+          "desc": "Terabox downloader",
+          "innerDesc": "Masukan link",
+          "path": "/download/terabox?url="
+        },
+        {
+          "name": "SoundCloud",
+          "desc": "downloader SoundCloud audio",
+          "innerDesc": "Masukan link url",
+          "path": "/download/soundclouddl?apikey=&url="
+        },
+        {
+          "name": "Likee Downloader",
+          "desc": "downloader Likee",
+          "innerDesc": "Masukan link url",
+          "path": "/download/likee?url="
+        },
+        {
+          "name": "Facebook",
+          "desc": "downloader Facebook",
+          "innerDesc": "Masukan link url",
+          "path": "/download/facebook?url="
+        },
+        {
+          "name": "Mediafire",
+          "desc": "Mediafire media downloader",
+          "innerDesc": "Masukan link mediafire",
+          "path": "/download/mediafire?url="
+        },
+        {
+          "name": "ReelShort",
+          "desc": "Download / stream drama ReelShort dari link share",
+          "innerDesc": "Masukkan link app-video-share ReelShort atau book_id. Tambah episode untuk pilih episode, stream=1 untuk langsung stream m3u8.",
+          "path": "/download/reelshort?url=&episode=1"
+        },
+        {
+          "name": "Melolo Download",
+          "desc": "Stream/download episode Melolo",
+          "innerDesc": "Ambil link stream MP4 episode Melolo per kualitas",
+          "path": "/download/melolo?book_id=&episode=1"
+        }
+      ]
+    },
+    {
+      "name": "Canvas",
+      "items": [
+        {
+          "name": "Brat Bahlil",
+          "desc": "Brat Bahlil Generator",
+          "innerDesc": "Masukan teks",
+          "path": "/maker/bratbahlil?text="
+        },
+        {
+          "name": "Brat V1",
+          "desc": "Brat Generator",
+          "innerDesc": "Masukan teks",
+          "path": "/canvas/bratv1?apikey=&text="
+        },
+        {
+          "name": "Brat video",
+          "desc": "Brat Generator Gif",
+          "innerDesc": "Masukan teks",
+          "path": "/canvas/bratvid?apikey=&text="
+        },
+        {
+          "name": "Lyrics Motion",
+          "desc": "Generate video lirik kode/terminal motion (6 tema) dari judul lagu, auto sync dari YouTube Music/LrcLib. Tambahkan range waktu di query, contoh: seize the day avenged sevenfold 0:58-1:10",
+          "innerDesc": "Masukan judul lagu",
+          "path": "/canvas/lyrics-motion?query=&theme=1"
+        },
+        {
+          "name": "Logo Generator",
+          "desc": "Generate logo image using canvas",
+          "path": "/image/logo?text=IkyyXD"
+        },
+        {
+          "name": "Quoted Windows",
+          "desc": "Generate Fake Windows Quoted",
+          "path": "/canvas/iqw?text="
+        },
+        {
+          "name": "Music Apple",
+          "desc": "Generate Fake Music Card",
+          "path": "/canvas/musicip?imgUrl=&name="
+        },
+        {
+          "name": "Fake Developer",
+          "desc": "Generate Fake Developer Logo",
+          "path": "/canvas/fakedev?image=&nama=&bio="
+        },
+        {
+          "name": "Fake Call WhatsApp",
+          "desc": "Generate Fake Calling WhatsApp",
+          "path": "/canvas/fakecall?imgUrl=&name=&durasi="
+        },
+        {
+          "name": "Fake Dana",
+          "desc": "Generate Fake Dana Saldo",
+          "path": "/canvas/fakedana?amount="
+        },
+        {
+          "name": "Fake Wafat Meme",
+          "desc": "Generate Fake Wafat",
+          "path": "/canvas/fakewafat?url=&nama=&lahir=&wafat="
+        },
+        {
+          "name": "Free Fire Lobby Duo",
+          "desc": "Generate Fake Lobby FF",
+          "path": "/canvas/fakeduoff?nama1=&nama2="
+        },
+        {
+          "name": "Wanted Meme",
+          "desc": "Generate logo image using canvas",
+          "path": "/canvas/image/wanted?url="
+        },
+        {
+          "name": "QuoteChat",
+          "desc": "Tersedia: white, black, blue, green",
+          "innerDesc": "Masukan teks name url",
+          "path": "/canvas/qc?text=&name=&profile=&theme"
+        },
+        {
+          "name": "QuoteChat Iphone",
+          "desc": "Quote Generator Iphone",
+          "innerDesc": "Masukan teks",
+          "path": "/canvas/iqc?text=&chatTime=&statusBarTime="
+        },
+        {
+          "name": "Nulis Text",
+          "desc": "Nulis Kertas",
+          "innerDesc": "Masukan teks",
+          "path": "/canvas/nulis?apikey=&text="
+        },
+        {
+          "name": "Text2Image",
+          "desc": "Text2Image Generator",
+          "innerDesc": "Masukan nama font & teks",
+          "path": "/canvas/text2img?apikey=&font=&text="
+        },
+        {
+          "name": "Check Font",
+          "desc": "Check Font Available",
+          "innerDesc": "Ini hanya alat bantu text2image",
+          "path": "/canvant?apikey="
+        }
+      ]
+    },
+    {
+      "name": "Anime",
+      "items": [
+        {
+          "name": "Zerochan",
+          "desc": "Anime Zerochan Detail",
+          "path": "/search/tools/zerochan?q="
+        },
+        {
+          "name": "Civit AI",
+          "desc": "Searching Images AI",
+          "path": "/search/civitai?query="
+        },
+        {
+          "name": "DuroAnime",
+          "desc": "Anime Search Duro",
+          "path": "/search/duroanime?q="
+        },
+        {
+          "name": "Anime Kita",
+          "desc": "Series & Episode",
+          "path": "/anime/animekita? series=&episode="
+        },
+        {
+          "name": "Otakudesu Ongoing",
+          "desc": "List anime ongoing dari Otakudesu",
+          "path": "/anime/otakudesu"
+        },
+        {
+          "name": "Otakudesu Search",
+          "desc": "Cari anime di Otakudesu",
+          "path": "/anime/otakudesu/search?query="
+        },
+        {
+          "name": "Otakudesu Detail",
+          "desc": "Detail anime dari Otakudesu",
+          "path": "/anime/otakudesu/detail?url="
+        },
+        {
+          "name": "Otakudesu Episode",
+          "desc": "Stream & download episode anime",
+          "path": "/anime/otakudesu/episode?url="
+        },
+        {
+          "name": "Otakudesu Schedule",
+          "desc": "Jadwal rilis anime Otakudesu",
+          "path": "/anime/otakudesu/schedule"
+        }
+      ]
+    },
+    {
+      "name": "Random",
+      "items": [
+        {
+          "name": "Blue Archive",
+          "desc": "Blue Archive Random Images",
+          "path": "/random/blue-archive?apikey="
+        },
+        {
+          "name": "Asupan Random",
+          "desc": "Asupan Random",
+          "path": "/random/asupan?apikey="
+        },
+        {
+          "name": "Tiktok Random",
+          "desc": "Tiktok Random Search",
+          "path": "/random/tiktok"
+        },
+        {
+          "name": "Tiktok Random JKT48",
+          "desc": "Tiktok Random Search JKT48",
+          "path": "/random/tiktok/jkt48"
+        },
+        {
+          "name": "Tiktok Random Tobrut",
+          "desc": "Tiktok Random Search Tobrut",
+          "path": "/random/tiktok/tobrut"
+        },
+        {
+          "name": "Tiktok Random Meme",
+          "desc": "Tiktok Random Search Meme",
+          "path": "/random/tiktokmeme"
+        },
+        {
+          "name": "Couple Profile",
+          "desc": "Profile random Images",
+          "path": "/random/ppcouple?apikey="
+        },
+        {
+          "name": "Wallpaper Random",
+          "desc": "Wallpaper Random",
+          "path": "/wallpaper/random"
+        },
+        {
+          "name": "Loli",
+          "desc": "Loli Random Images",
+          "path": "/random/loli?apikey="
+        },
+        {
+          "name": "AnimeHot",
+          "desc": "Anime Random Images",
+          "path": "/random/animehot"
+        }
+      ]
+    },
+    {
+      "name": "Random Cecan",
+      "items": [
+        {
+          "name": "Cecan Indonesia",
+          "desc": "Random Cecan Indonesia Images",
+          "path": "/random/cecan/indonesia"
+        },
+        {
+          "name": "Cecan Cosplay",
+          "desc": "Random Cecan Cosplay Images",
+          "path": "/cecan/cosplay"
+        },
+        {
+          "name": "Cecan Japan",
+          "desc": "Random Cecan Japan Images",
+          "path": "/random/cecan/japan"
+        },
+        {
+          "name": "Cecan Korea",
+          "desc": "Random Cecan Korea Images",
+          "path": "/random/cecan/korea"
+        },
+        {
+          "name": "Cecan China",
+          "desc": "Random Cecan China Images",
+          "path": "/random/cecan/china"
+        },
+        {
+          "name": "Cecan Vietnam",
+          "desc": "Random Cecan Vietnam Images",
+          "path": "/random/cecan/vietnam"
+        },
+        {
+          "name": "Cecan Thailand",
+          "desc": "Random Cecan Thailand Images",
+          "path": "/random/cecan/thailand"
+        },
+        {
+          "name": "Cecan Malaysia",
+          "desc": "Random Cecan Malaysia Images",
+          "path": "/random/cecan/malaysia"
+        },
+        {
+          "name": "Hijaber",
+          "desc": "Random Hijaber Images",
+          "path": "/random/cecan/hijaber"
+        },
+        {
+          "name": "Justinaxie",
+          "desc": "Justinaxie Random Images",
+          "path": "/random/cecan/justinaxie"
+        },
+        {
+          "name": "Jeni",
+          "desc": "Jeni Random Images",
+          "path": "/random/cecan/jeni"
+        },
+        {
+          "name": "Jiso",
+          "desc": "Jiso Random Images",
+          "path": "/random/cecan/jiso"
+        },
+        {
+          "name": "Ryujin",
+          "desc": "Ryujin Random Images",
+          "path": "/random/cecan/ryujin"
+        },
+        {
+          "name": "Rose",
+          "desc": "Rose Random Images",
+          "path": "/random/cecan/rose"
+        }
+      ]
+    },
+    {
+      "name": "Editor",
+      "items": [
+        {
+          "name": "ToFigure",
+          "desc": "Mengubah gambar menjadi figure",
+          "path": "/edit/tofigure?url="
+        },
+        {
+          "name": "ToBlurr Image",
+          "desc": "Mengubah gambar menjadi blurr",
+          "path": "/image/blur?url="
+        }
+      ]
+    },
+    {
+      "name": "Maker",
+      "items": [
+        {
+          "name": "Fake Tiktok",
+          "desc": "Fake Notifikasi TikTok",
+          "path": "/tools/fakenotiftt?username=&text=&avatar="
+        },
+        {
+          "name": "Fake WhatsApp",
+          "desc": "Fake Profile WhatsApp",
+          "path": "/canvas/fakewa?nama=&bio=&nomor=&url_pp="
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "items": [
+        {
+          "name": "YouTube Play V4",
+          "desc": "YouTube Music Support Query Or Link",
+          "innerDesc": "Masukan judul lagu, bukan URL",
+          "path": "/search/ytplayv4?q="
+        },
+        {
+          "name": "YouTube Play V3",
+          "desc": "YouTube Music Support Judul Atau Link",
+          "innerDesc": "Masukan judul lagu, bukan URL",
+          "path": "/search/ytplayv3?q="
+        },
+        {
+          "name": "YouTube Play V2",
+          "desc": "YouTube Music Support Query Or Link",
+          "innerDesc": "Masukan judul lagu, bukan URL",
+          "path": "/search/ytplayv2?q="
+        },
+        {
+          "name": "YouTube Play",
+          "desc": "Youtube music play",
+          "innerDesc": "Masukan judul lagu, bukan URL",
+          "path": "/search/ytplay?q="
+        },
+        {
+          "name": "Search reels Instagram",
+          "desc": "Search Video Instragram",
+          "innerDesc": "Masukan query",
+          "path": "/search/instagram/video?q="
+        },
+        {
+          "name": "Apple Music",
+          "desc": "Play Apple Music",
+          "innerDesc": "Masukan judul lagu",
+          "path": "/search/applemusic?apikey=&query="
+        },
+        {
+          "name": "Search Shopee",
+          "desc": "Searching Detail Product",
+          "innerDesc": "Masukan query",
+          "path": "/search/shopee?query="
+        },
+        {
+          "name": "Search Douyin",
+          "desc": "Douyin Search Video",
+          "innerDesc": "Masukan query",
+          "path": "/search/douyin?apikey=&query="
+        },
+        {
+          "name": "Telegram",
+          "desc": "Search Channel & Group Telegram",
+          "innerDesc": "Masukan query",
+          "path": "/search/chtele?apikey=&q="
+        },
+        {
+          "name": "Lahelu Search",
+          "desc": "Search Lahelu Videos",
+          "innerDesc": "Masukan query",
+          "path": "/search/lahelu?query="
+        },
+        {
+          "name": "Play Spotify",
+          "desc": "Spotify music play support keyword & url",
+          "innerDesc": "Masukan judul lagu",
+          "path": "/search/spotifyplay?query="
+        },
+        {
+          "name": "Play Spotify v2",
+          "desc": "Play Spotify Search",
+          "innerDesc": "Masukan judul",
+          "path": "/search/spotify?query="
+        },
+        {
+          "name": "GSMArena",
+          "desc": "Search Device Specific",
+          "innerDesc": "Masukan query",
+          "path": "/search/gsmarena?query="
+        },
+        {
+          "name": "WhatMusic Search",
+          "desc": "Search Judul Music Via Audio",
+          "innerDesc": "Masukan query",
+          "path": "/search/whatmusic?url="
+        },
+        {
+          "name": "Kbbi Search",
+          "desc": "Search Kamus Besar Bahasa Indonesia",
+          "innerDesc": "Masukan query",
+          "path": "/search/kbbi?kata="
+        },
+        {
+          "name": "Bing Image",
+          "desc": "Search Image",
+          "innerDesc": "Masukan query",
+          "path": "/search/bingimg?query="
+        },
+        {
+          "name": "Tiktok Slide",
+          "desc": "Search Photo Tiktok",
+          "innerDesc": "Masukan query",
+          "path": "/search/ttpoto?query="
+        },
+        {
+          "name": "WhatsApp Group",
+          "desc": "Search Group WhatsApp",
+          "innerDesc": "Masukan query",
+          "path": "/search/grupwangcap?text="
+        },
+        {
+          "name": "Wiki Pedia V2",
+          "desc": "Search Wikipedia V2",
+          "innerDesc": "Masukan query",
+          "path": "/search/wikipediav2?query=&lang="
+        },
+        {
+          "name": "Wiki Pedia",
+          "desc": "Search Wikipedia",
+          "innerDesc": "Masukan query",
+          "path": "/search/wikipedia?q="
+        },
+        {
+          "name": "Website Search",
+          "desc": "Website Searching",
+          "innerDesc": "Masukan query",
+          "path": "/web/search?q="
+        },
+        {
+          "name": "Npm Search",
+          "desc": "npm searching",
+          "path": "/search/npm?q="
+        },
+        {
+          "name": "Theme Telegram",
+          "desc": "theme telegram searching",
+          "path": "/search/tematele?q="
+        },
+        {
+          "name": "Github Search",
+          "desc": "Github repository search",
+          "innerDesc": "Masukan nama repository",
+          "path": "/search/github?apikey=&query="
+        },
+        {
+          "name": "lyrics Search",
+          "desc": "lyrics search",
+          "innerDesc": "Masukan judul lirik",
+          "path": "/search/lyrics?apikey=&query="
+        },
+        {
+          "name": "Stickerly Search",
+          "desc": "Sticker search",
+          "innerDesc": "Masukan query",
+          "path": "/search/sticker?apikey=&query="
+        },
+        {
+          "name": "PlayStore Search",
+          "desc": "PlayStore search",
+          "innerDesc": "Masukan query",
+          "path": "/search/app?q="
+        },
+        {
+          "name": "SoundCloud Search",
+          "desc": "Music SoundCloud search",
+          "innerDesc": "Masukan query",
+          "path": "/search/soundcloud?apikey=&query="
+        },
+        {
+          "name": "OppaDrama Search",
+          "desc": "OppaDrama Search",
+          "innerDesc": "Masukan query",
+          "path": "/search/oppadrama?apikey=&query="
+        },
+        {
+          "name": "Google Image",
+          "desc": "Search Google",
+          "innerDesc": "Masukan query",
+          "path": "/search/images/google?query="
+        },
+        {
+          "name": "Tiktok Search V2",
+          "desc": "Tiktok video search",
+          "innerDesc": "Masukan judul video",
+          "path": "/search/tiktokv2?query="
+        },
+        {
+          "name": "Tiktok Search",
+          "desc": "Tiktok video search",
+          "innerDesc": "Masukan judul video",
+          "path": "/search/tiktok?apikey=&query="
+        },
+        {
+          "name": "Pinterest Search",
+          "desc": "Pinterest Photo search",
+          "innerDesc": "Masukan Prompt",
+          "path": "/search/pinterest?apikey=&q="
+        },
+        {
+          "name": "Capcut Search",
+          "desc": "Capcut Video Or Image",
+          "path": "/search/capcut?q="
+        },
+        {
+          "name": "YouTube Search",
+          "desc": "Youtube video search",
+          "innerDesc": "Masukan judul video",
+          "path": "/search/youtube?apikey=&query="
+        },
+        {
+          "name": "Capcut Search v2",
+          "desc": "Search template CapCut langsung dari server",
+          "innerDesc": "Masukan kata kunci",
+          "path": "/search/capcutv2?q="
+        },
+        {
+          "name": "Google Image Search",
+          "desc": "Search foto ala Google Images",
+          "innerDesc": "Masukkan kata kunci di q, atur jumlah hasil dengan count (maks 60).",
+          "path": "/search/google-image?q=&count=20"
+        },
+        {
+          "name": "Melolo Search",
+          "desc": "Cari drama pendek Melolo",
+          "innerDesc": "Cari drama Melolo berdasarkan judul",
+          "path": "/search/melolo?q="
+        }
+      ]
+    },
+    {
+      "name": "Info",
+      "items": [
+        {
+          "name": "Chek Gempa",
+          "desc": "Cek Info Gempa Terkini",
+          "path": "/Info/cekgempa"
+        },
+        {
+          "name": "Telegram Profile Info",
+          "desc": "Viewer Profile Telegram Client",
+          "path": "/info/telegram-profile?username="
+        },
+        {
+          "name": "YouTube Metadata",
+          "desc": "Viewer Metadata YouTube",
+          "path": "/info/ytmetadata?url="
+        },
+        {
+          "name": "Info Country",
+          "desc": "Cek Info Negara",
+          "path": "/info/country?q="
+        },
+        {
+          "name": "Cuaca Chek",
+          "desc": "Cek Info Cuaca",
+          "innerDesc": "Masukan city",
+          "path": "/Info/cuaca?apikey=&query="
+        },
+        {
+          "name": "Info Tagihan PLN",
+          "desc": "Info Cek Tagihan PLN",
+          "path": "/info/tagihanpln?nopel="
+        },
+        {
+          "name": "Info Events Ml",
+          "desc": "Info Ml",
+          "path": "/Info/ml"
+        },
+        {
+          "name": "Channel Tv",
+          "desc": "Info Channel Televisi",
+          "path": "/list/jadwaltv"
+        },
+        {
+          "name": "Jadwal Televisi",
+          "desc": "Info Channel Televisi",
+          "path": "/info/jadwaltv?channel="
+        },
+        {
+          "name": "Info DongHua",
+          "desc": "Info Update DongHua",
+          "path": "/Info/donghua"
+        }
+      ]
+    },
+    {
+      "name": "Stalk",
+      "items": [
+        {
+          "name": "Free Fire Stalk V2",
+          "desc": "Stalker Account Free Fire",
+          "innerDesc": "Masukan id",
+          "path": "/stalk/epepv2?apikey=&uid="
+        },
+        {
+          "name": "Free Fire Stalk",
+          "desc": "Stalker Account Free Fire",
+          "innerDesc": "Masukan id",
+          "path": "/stalk/epepid?uid="
+        },
+        {
+          "name": "Telegram Group Stalk",
+          "desc": "Info Group Telegram",
+          "path": "/tools/gruptele/stalk?username="
+        },
+        {
+          "name": "Telegram Channel Stalk",
+          "desc": "Info Channel Telegram",
+          "path": "/tools/chtele/stalk?username="
+        },
+        {
+          "name": "Telegram Stalk",
+          "desc": "Info account user",
+          "path": "/tools/telegram/stalk?username="
+        },
+        {
+          "name": "Instragram Stalk V2",
+          "desc": "Stalker Info Instagram",
+          "innerDesc": "Masukan username",
+          "path": "/stalk/igv2?username="
+        },
+        {
+          "name": "Instragram Stalk",
+          "desc": "Stalker Info Instagram",
+          "innerDesc": "Masukan username",
+          "path": "/stalk/ig?username="
+        },
+        {
+          "name": "Github Stalk",
+          "desc": "Github users stalk",
+          "innerDesc": "Masukan username github",
+          "path": "/stalk/github?apikey=&user="
+        },
+        {
+          "name": "Twitter Stalk",
+          "desc": "Twitter users stalk",
+          "path": "/stalk/twitter?username="
+        },
+        {
+          "name": "YouTube Stalk",
+          "desc": "YouTube username stalk",
+          "path": "/stalk/youtube?username="
+        },
+        {
+          "name": "Roblox Stalk",
+          "desc": "Roblox username stalk",
+          "path": "/stalk/roblox?username="
+        },
+        {
+          "name": "Tiktok Stalk",
+          "desc": "Tiktok users stalk",
+          "innerDesc": "Masukan username tiktok",
+          "path": "/stalk/tiktok?username="
+        },
+        {
+          "name": "Tiktok Stalk v2",
+          "desc": "Tiktok users stalk",
+          "innerDesc": "Masukan username tiktok",
+          "path": "/stalk/tiktokv2?username="
+        },
+        {
+          "name": "Twitter Stalk v2",
+          "desc": "Stalk profil Twitter/X langsung dari X",
+          "innerDesc": "Masukan username",
+          "path": "/stalk/twitterv2?username="
+        }
+      ]
+    },
+    {
+      "name": "Bypass",
+      "items": [
+        {
+          "name": "Turnstile-cf-min",
+          "desc": "Bypass Solver Turnstile",
+          "path": "/bypass/turnstile-cf-min?url=&sitekey="
+        },
+        {
+          "name": "Bypass Move2link Solver",
+          "desc": "Masukan Url",
+          "path": "/tools/bypass-move2link?url="
+        },
+        {
+          "name": "Skip Link Sfl.gl",
+          "desc": "Masukan Url",
+          "path": "/tools/skiplink/sfl?url="
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "items": [
+        {
+          "name": "Check Operator",
+          "desc": "Check operator by number",
+          "innerDesc": "Masukan nomor telpon",
+          "path": "/tools/operator?apikey=&phone="
+        },
+        {
+          "name": "UpScale Video",
+          "desc": "To HD Video",
+          "innerDesc": "Masukan url",
+          "path": "/tools/hd-video?url="
+        },
+        {
+          "name": "UpScale v2",
+          "desc": "Scale Quality Images v2",
+          "innerDesc": "Masukan url",
+          "path": "/tools/upscale2?url="
+        },
+        {
+          "name": "UpScale",
+          "desc": "Scale Quality Images",
+          "innerDesc": "Masukan url",
+          "path": "/tools/upscale?url="
+        },
+        {
+          "name": "Whatmusic Indentifikasi",
+          "desc": "Mencari Judul Lagu Melalui Audio Url",
+          "path": "/tools/whatmusic?url="
+        },
+        {
+          "name": "Remini",
+          "desc": "Remini Image",
+          "path": "/tools/remini?url="
+        },
+        {
+          "name": "Unwatermark",
+          "desc": "delete watermark from image",
+          "innerDesc": "Masukan url",
+          "path": "/edit/unwatermark?image="
+        },
+        {
+          "name": "Audio2Txt Converter",
+          "desc": "Audio To Text OCR Via AI",
+          "path": "/tools/audiototext?url="
+        },
+        {
+          "name": "WhatsApp Channel Profile",
+          "desc": "Get WhatsApp Profile Channel",
+          "path": "/tools/getppchwa?link="
+        },
+        {
+          "name": "WhatsApp Profile",
+          "desc": "Get WhatsApp Profile Number",
+          "path": "/tools/waprofile?number="
+        },
+        {
+          "name": "Alight Motion Finder",
+          "desc": "Get Preset Alight Motion Melalui Link Tiktok Atau YouTube",
+          "path": "/tools/amfinder?url="
+        },
+        {
+          "name": "Ngl Spam",
+          "desc": "Send Message For Ngl",
+          "path": "/tools/nglspam?target=&message="
+        },
+        {
+          "name": "Video Duration",
+          "desc": "Chek Video Durasi",
+          "path": "/tools/video-duration?url="
+        },
+        {
+          "name": "EmojiToGif",
+          "desc": "Emoji Convert Gif",
+          "innerDesc": "Masukan Emoji",
+          "path": "/tools/emojigif?apikey=&emoji="
+        },
+        {
+          "name": "Check Kuota",
+          "desc": "Khusus Axis & XL",
+          "innerDesc": "Masukan nomor telpon",
+          "path": "/tools/cekkuota?apikey=&number="
+        },
+        {
+          "name": "Check Imei",
+          "desc": "Imei Phone Chek",
+          "innerDesc": "Masukan imei",
+          "path": "/tools/imei?apikey=&imei="
+        },
+        {
+          "name": "Convert To Mp3",
+          "desc": "Convert audio",
+          "innerDesc": "Masukan url",
+          "path": "/convert-mp3?url="
+        },
+        {
+          "name": "Sticker Detail",
+          "desc": "Detail Sticker By Sticker.ly",
+          "innerDesc": "Masukan url",
+          "path": "/tools/sticker?apikey=&url="
+        },
+        {
+          "name": "OppaDrama Detail",
+          "desc": "Detail Film OppaDrama",
+          "innerDesc": "Masukan url",
+          "path": "/detail/oppadrama?apikey=&url="
+        },
+        {
+          "name": "Git Clone",
+          "desc": "Clone github repository",
+          "innerDesc": "Masukan link repo",
+          "path": "/tools/gitclone?apikey=&url="
+        },
+        {
+          "name": "Encrypt JavaScript",
+          "desc": "Encrypt Code",
+          "innerDesc": "Masukan code JavaScript",
+          "path": "/tools/encrypt?apikey=&text="
+        },
+        {
+          "name": "Screenshot Web",
+          "desc": "Screenshot web url",
+          "path": "/tools/ssweb?url="
+        },
+        {
+          "name": "Reaction Channel WhatsApp",
+          "desc": "Input Url & Emojis Max 4 dipisahkan dengan,",
+          "path": "/tools/reaction-wa?url=&emojis="
+        },
+        {
+          "name": "Text To Speech",
+          "desc": "Generator Text To Voice",
+          "path": "/tools/tts?q="
+        },
+        {
+          "name": "Shortlink Goo Su",
+          "desc": "Masukan Url",
+          "path": "/tools/shortgoo?url="
+        },
+        {
+          "name": "Shortlink Bom Su",
+          "desc": "Masukan Url",
+          "path": "/tools/shortbom?url="
+        },
+        {
+          "name": "Shortlink ByComVn",
+          "desc": "Masukan Url",
+          "path": "/tools/shortby?url="
+        },
+        {
+          "name": "Shortlink ejuz",
+          "desc": "Masukan Url",
+          "path": "/tools/shortejuz?url="
+        },
+        {
+          "name": "Shortlink ouo",
+          "desc": "Masukan Url",
+          "path": "/tools/shortouo?url="
+        },
+        {
+          "name": "Shortlink Tinyurl",
+          "desc": "Shortlink tinyurl",
+          "path": "/tools/shortlink?url="
+        },
+        {
+          "name": "Text To Qrcode",
+          "desc": "QrCode Generator",
+          "path": "/tools/qrcode?text="
+        },
+        {
+          "name": "Jarak Negara",
+          "desc": "Ukur Jarak udara",
+          "path": "/tools/jaraknegara?from=&to="
+        },
+        {
+          "name": "Jarak Jalan",
+          "desc": "Ukur Jarak Jalan",
+          "path": "/tools/jarak?from=&to="
+        },
+        {
+          "name": "Web Meta",
+          "desc": "Info Meta Website",
+          "path": "/tools/webmeta?url="
+        },
+        {
+          "name": "Remove Background",
+          "desc": "Hapus Background Image",
+          "path": "/tools/removebg?url="
+        },
+        {
+          "name": "Ocr",
+          "desc": "Membaca Image",
+          "path": "/tools/ocr?url="
+        },
+        {
+          "name": "Enccode",
+          "desc": "Encrypt Bash Base64",
+          "path": "/tools/bash/encode?code="
+        },
+        {
+          "name": "Deccode",
+          "desc": "Deccode Bash Base64",
+          "path": "/tools/bash/decode?data="
+        },
+        {
+          "name": "Http Info Ping",
+          "desc": "Info Ping Website",
+          "path": "/tools/pingweb?url="
+        },
+        {
+          "name": "Http Info Debug",
+          "desc": "Info Debug Website",
+          "path": "/tools/infodebug?url="
+        },
+        {
+          "name": "Http Web Chek",
+          "desc": "Info Chek Website",
+          "path": "/tools/chekweb?host="
+        },
+        {
+          "name": "HTTP Headers",
+          "desc": "Get response headers from a website",
+          "path": "/http/headers?url="
+        },
+        {
+          "name": "Skip sub4unlock",
+          "desc": "Masukan Url",
+          "path": "/tools/skip/sub4unlock?url="
+        },
+        {
+          "name": "SendMail",
+          "desc": "Send Email Teks",
+          "path": "/tools/sendmail?to=&subject=&text=&key="
+        },
+        {
+          "name": "Nik Cheking",
+          "desc": "Info Nik Checker",
+          "path": "/tools/nikparser?nik="
+        },
+        {
+          "name": "Osint IP v2",
+          "desc": "Info Osint IP v2",
+          "path": "/osint/ipv2?ip="
+        },
+        {
+          "name": "Suntik Viewer TikTok",
+          "desc": "Add Performance Content TikTok",
+          "path": "/tools/viewtiktok?url=&key="
+        },
+        {
+          "name": "Web To Apk",
+          "desc": "Build Website To Apk",
+          "path": "/tools/web2apk?url=&icon=&name=&package="
+        },
+        {
+          "name": "Image To Pdf",
+          "desc": "Converter Image To File Pdf",
+          "path": "/tools/img2pdf?url="
+        },
+        {
+          "name": "Tiktok Transcript",
+          "desc": "Check Transcript Video To Text",
+          "path": "/tools/tiktoktranscript?url="
+        },
+        {
+          "name": "Osint IP",
+          "desc": "Info Osint IP",
+          "path": "/osint/ip?ip="
+        },
+        {
+          "name": "Image To Ascii",
+          "desc": "Convert Image To Ascii",
+          "innerDesc": "Masukan link.jpg",
+          "path": "/tools/ascii?apikey=&url="
+        },
+        {
+          "name": "Image To Prompt",
+          "desc": "Convert Image To Prompt",
+          "innerDesc": "Masukan link.jpg",
+          "path": "/tools/img2prompt?url="
+        },
+        {
+          "name": "IDR Converter",
+          "desc": "Kurs Mata Uang",
+          "innerDesc": "Masukan nomor from & to & amount",
+          "path": "/tools/kurs?apikey=&from=&to=&amount="
+        },
+        {
+          "name": "Capcut Comment",
+          "desc": "Ambil komentar template CapCut",
+          "innerDesc": "Masukan url",
+          "path": "/tools/capcut-comment?url="
+        },
+        {
+          "name": "Voice Changer",
+          "desc": "Ubah suara jadi anak perempuan / efek lain",
+          "innerDesc": "Masukkan link audio dan effect (girl, woman, man, chipmunk, helium, squirrel, monster, robot). Tambah stream=1 untuk langsung stream mp3.",
+          "path": "/tools/voice-changer?url=&effect=girl"
+        },
+        {
+          "name": "GSMArena Specs",
+          "desc": "Lihat spek HP dari GSMArena + thumbnail",
+          "innerDesc": "Masukkan nama HP di q (contoh: infinix smart 8), atau link GSMArena di url.",
+          "path": "/tools/gsmarena?q="
+        },
+        {
+          "name": "Melolo Detail",
+          "desc": "Detail drama Melolo + daftar episode",
+          "innerDesc": "Detail dan daftar episode drama Melolo dari book_id",
+          "path": "/tools/melolo-detail?book_id="
+        },
+        {
+          "name": "Convert TAR to ZIP",
+          "desc": "Ubah file .tar/.tar.gz jadi .zip, upload file langsung atau via url",
+          "innerDesc": "POST multipart field \"file\" untuk upload langsung, atau GET ?url= ke file tar. Maks 50 MB.",
+          "path": "/tools/tar-to-zip?url="
+        },
+        {
+          "name": "AM Send OOB",
+          "desc": "Kirim link OOB Alight Motion ke email",
+          "innerDesc": "Langkah 1 verifikasi AM Pro: kirim link OOB ke alamat email Alight Creative.",
+          "path": "/tools/am-send?email="
+        },
+        {
+          "name": "AM Verif OOB",
+          "desc": "Verifikasi Alight Motion pakai link OOB dari email",
+          "innerDesc": "Langkah 2 verifikasi AM Pro: tempel link OOB yang diterima di email.",
+          "path": "/tools/am-verif?email=&link="
+        }
+      ]
+    },
+    {
+      "name": "Uploader File",
+      "items": [
+        {
+          "name": "Upload To MediaFire",
+          "desc": "Upload From MediaFire",
+          "path": "/upload/MediaFire?url="
+        }
+      ]
+    },
+    {
+      "name": "API",
+      "items": [
+        {
+          "name": "Status Api",
+          "desc": "Uptime Status API's",
+          "path": "/status/api"
+        }
+      ]
+    }
+  ]
+}
