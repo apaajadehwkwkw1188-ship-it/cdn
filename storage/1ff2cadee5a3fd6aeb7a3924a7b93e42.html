@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05090d">
+<title>AI Object Recognition Camera</title>
+<style>
+:root{
+  --accent:#35ffd0;
+  --glass:rgba(5,13,19,.72);
+  --line:rgba(53,255,208,.42);
+  --text:#f2fffc;
+  --muted:#a6c3bd;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+#camera{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#overlay{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 35px #0005}
+#topbar{position:fixed;top:env(safe-area-inset-top,12px);left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;border-radius:16px;z-index:3}
+.brandline{font-size:12px;letter-spacing:1.4px;font-weight:800}
+.subline{font-size:10px;color:var(--muted);margin-top:2px}
+.pill{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:6px 9px;color:var(--accent);white-space:nowrap}
+#panel{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;border-radius:20px;padding:15px;max-height:48vh;overflow:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.panel-title{font-size:12px;font-weight:800;letter-spacing:1px}
+#status{font-size:10px;color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.info{min-width:0;border:1px solid #ffffff17;background:#ffffff08;border-radius:12px;padding:10px}
+.label{font-size:10px;color:var(--muted);margin-bottom:5px}
+.value{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.small{font-size:11px;color:var(--muted);line-height:1.45}
+#detected{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:10px;border:1px solid #ffffff24;background:#ffffff0a;border-radius:99px;padding:5px 8px}
+.actions{display:flex;gap:8px;margin-top:12px}
+button{flex:1;border:1px solid var(--line);border-radius:12px;background:#09251f;color:var(--accent);padding:11px 10px;font-weight:750;font-size:12px}
+button.secondary{background:#ffffff0b;color:var(--text);border-color:#ffffff30}
+#start{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:24px;background:linear-gradient(145deg,#020708,#071b1a)}
+.start-card{width:min(100%,380px);padding:24px;border-radius:22px;text-align:center}
+.logo{font-size:42px;margin-bottom:10px}
+h1{font-size:21px;line-height:1.2;margin:0 0 10px}
+#start p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 18px}
+#start button{width:100%;padding:14px}
+#notice{font-size:11px;color:#ffce8a;line-height:1.5;margin-top:12px}
+#loading{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;text-align:center;background:#000b;padding:24px}
+.loader-card{padding:22px 26px;border-radius:18px;max-width:320px}
+.spinner{width:32px;height:32px;border:3px solid #ffffff30;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(min-width:700px){
+ #panel{left:auto;right:18px;bottom:18px;width:340px;max-height:65vh}
+ #topbar{left:18px;right:18px;top:18px}
+}
+</style>
+</head>
+<body>
+<video id="camera" autoplay muted playsinline></video>
+<canvas id="overlay"></canvas>
+
+<div id="topbar" class="glass">
+  <div>
+    <div class="brandline">VISION<span style="color:var(--accent)">/</span>SCAN</div>
+    <div class="subline">REAL-TIME OBJECT RECOGNITION</div>
+  </div>
+  <div class="pill" id="modelStatus">MODEL BELUM AKTIF</div>
+</div>
+
+<section id="panel" class="glass">
+  <div class="panel-head">
+    <div class="panel-title">HASIL PEMINDAIAN</div>
+    <div id="status">MENUNGGU KAMERA</div>
+  </div>
+  <div class="grid">
+    <div class="info"><div class="label">Nama objek utama</div><div class="value" id="objectName">Belum ada</div></div>
+    <div class="info"><div class="label">Keyakinan model</div><div class="value" id="confidence">—</div></div>
+    <div class="info"><div class="label">Brand / tulisan</div><div class="value" id="brand">Belum terbaca</div></div>
+    <div class="info"><div class="label">Ukuran pada label</div><div class="value" id="size">Belum terbaca</div></div>
+    <div class="info"><div class="label">Jumlah objek terdeteksi</div><div class="value" id="count">0</div></div>
+    <div class="info"><div class="label">Kategori / tipe</div><div class="value" id="category">—</div></div>
+  </div>
+  <div id="detected"></div>
+  <div class="small" style="margin-top:10px">Nama objek berasal dari model AI. Brand dan ukuran hanya ditampilkan jika teks kemasan berhasil terbaca; hasil OCR bisa keliru.</div>
+  <div class="actions">
+    <button id="ocrButton" class="secondary">BACA LABEL (OCR)</button>
+    <button id="switchButton" class="secondary">GANTI KAMERA</button>
+  </div>
+</section>
+
+<div id="start">
+  <div class="start-card glass">
+    <div class="logo">◎</div>
+    <h1>AI Object Recognition</h1>
+    <p>Kamera full-screen dengan deteksi objek, kotak pelacakan, penghitung objek, dan pembacaan teks pada label produk.</p>
+    <button id="startButton">BUKA KAMERA & MULAI AI</button>
+    <div id="notice">Perlu koneksi internet untuk memuat model AI dan OCR pertama kali. Gunakan HTTPS atau localhost agar akses kamera diizinkan.</div>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="loader-card glass">
+    <div class="spinner"></div>
+    <div id="loadingText">Memuat model AI...</div>
+    <div class="small" style="margin-top:8px">Pertama kali mungkin memerlukan waktu beberapa saat.</div>
+  </div>
+</div>
+
+<canvas id="cropCanvas" hidden></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script>
+(() => {
+  const video = document.getElementById('camera');
+  const canvas = document.getElementById('overlay');
+  const ctx = canvas.getContext('2d');
+  const cropCanvas = document.getElementById('cropCanvas');
+  const cropCtx = cropCanvas.getContext('2d');
+  const $ = id => document.getElementById(id);
+
+  let stream = null;
+  let model = null;
+  let running = false;
+  let facing = 'environment';
+  let busy = false;
+  let lastOCR = 0;
+  let ocrWorker = null;
+  let latestPredictions = [];
+  let lastPrimary = null;
+  let animationId = 0;
+
+  function setStatus(text){ $('status').textContent = text; }
+  function setLoading(show, text='Memuat model AI...'){
+    $('loading').style.display = show ? 'flex' : 'none';
+    $('loadingText').textContent = text;
+  }
+
+  function resizeCanvas(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(innerWidth * dpr);
+    canvas.height = Math.round(innerHeight * dpr);
+    canvas.style.width = innerWidth + 'px';
+    canvas.style.height = innerHeight + 'px';
+  }
+  addEventListener('resize', resizeCanvas);
+  addEventListener('orientationchange', resizeCanvas);
+  resizeCanvas();
+
+  async function openCamera(){
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error('Browser tidak mendukung kamera. Gunakan HTTPS dan browser terbaru.');
+    }
+    if (stream) stream.getTracks().forEach(t => t.stop());
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio:false,
+      video:{
+        facingMode:{ideal:facing},
+        width:{ideal:1280},
+        height:{ideal:720}
+      }
+    });
+    video.srcObject = stream;
+    await new Promise((resolve, reject) => {
+      video.onloadedmetadata = resolve;
+      video.onerror = reject;
+    });
+    await video.play();
+  }
+
+  async function start(){
+    $('start').style.display = 'none';
+    setLoading(true, 'Membuka kamera...');
+    try{
+      await openCamera();
+      if(!model){
+        setLoading(true, 'Memuat model AI object detection...');
+        await tf.ready();
+        model = await cocoSsd.load({base:'lite_mobilenet_v2'});
+      }
+      $('modelStatus').textContent = 'AI AKTIF';
+      $('modelStatus').style.color = '#35ffd0';
+      running = true;
+      setLoading(false);
+      setStatus('MENCARI OBJEK');
+      loop();
+    }catch(err){
+      console.error(err);
+      setLoading(false);
+      $('start').style.display = 'flex';
+      $('notice').textContent = 'Gagal memulai: ' + (err.message || err) + '. Periksa izin kamera dan koneksi internet.';
+      setStatus('GAGAL MEMULAI');
+    }
+  }
+
+  function drawPredictions(predictions){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+    if(!video.videoWidth || !video.videoHeight) return;
+
+    // Cocokkan koordinat model dengan video yang menggunakan object-fit: cover.
+    const scale = Math.max(W / video.videoWidth, H / video.videoHeight);
+    const drawW = video.videoWidth * scale;
+    const drawH = video.videoHeight * scale;
+    const offX = (W - drawW) / 2;
+    const offY = (H - drawH) / 2;
+
+    predictions.forEach((p, idx) => {
+      const [bx,by,bw,bh] = p.bbox;
+      let x = bx * scale + offX;
+      let y = by * scale + offY;
+      const w = bw * scale, h = bh * scale;
+
+      // Kamera belakang default; kalau kamera depan aktif, balikkan koordinat overlay.
+      if(facing === 'user') x = W - x - w;
+
+      ctx.lineWidth = Math.max(2, 2*dpr);
+      ctx.strokeStyle = idx === 0 ? '#35ffd0' : '#ffffff';
+      ctx.fillStyle = idx === 0 ? '#35ffd0' : '#ffffff';
+      ctx.strokeRect(x,y,w,h);
+
+      const label = `${p.class} ${Math.round(p.score*100)}%`;
+      ctx.font = `bold ${Math.max(12, 12*dpr)}px system-ui`;
+      const tw = ctx.measureText(label).width;
+      const th = 22*dpr;
+      const ly = Math.max(0, y - th);
+      ctx.globalAlpha = .9;
+      ctx.fillRect(x,ly,tw+14*dpr,th);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#00120e';
+      ctx.fillText(label,x+7*dpr,ly+15*dpr);
+    });
+  }
+
+  function updatePanel(predictions){
+    latestPredictions = predictions;
+    const counts = {};
+    predictions.forEach(p => counts[p.class] = (counts[p.class] || 0) + 1);
+    $('count').textContent = String(predictions.length);
+    const tags = Object.entries(counts);
+    $('detected').innerHTML = '';
+    if(tags.length){
+      tags.forEach(([name,n]) => {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = `${name} × ${n}`;
+        $('detected').appendChild(tag);
+      });
+    }else{
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = 'Belum ada objek yang dikenali';
+      $('detected').appendChild(tag);
+    }
+
+    const primary = predictions[0];
+    if(primary){
+      lastPrimary = primary;
+      $('objectName').textContent = primary.class;
+      $('confidence').textContent = `${(primary.score*100).toFixed(1)}%`;
+      $('category').textContent = primary.class;
+      setStatus(`${predictions.length} OBJEK TERDETEKSI`);
+    }else{
+      $('objectName').textContent = 'Belum ada';
+      $('confidence').textContent = '—';
+      $('category').textContent = '—';
+      $('brand').textContent = 'Belum terbaca';
+      $('size').textContent = 'Belum terbaca';
+      setStatus('MENCARI OBJEK');
+    }
+  }
+
+  async function loop(){
+    if(!running || busy) { if(running) animationId=requestAnimationFrame(loop); return; }
+    if(video.readyState < 2 || !model){
+      animationId=requestAnimationFrame(loop);
+      return;
+    }
+    busy = true;
+    try{
+      const predictions = await model.detect(video);
+      const filtered = predictions
+        .filter(p => p.score >= 0.48)
+        .sort((a,b) => b.score-a.score);
+      drawPredictions(filtered);
+      updatePanel(filtered);
+    }catch(err){
+      console.error(err);
+      setStatus('DETEKSI TERGANGGU');
+    }finally{
+      busy = false;
+      if(running) animationId=requestAnimationFrame(loop);
+    }
+  }
+
+  function getCropForPrimary(){
+    const p = latestPredictions[0];
+    if(!p || !video.videoWidth) return false;
+    const [x,y,w,h] = p.bbox;
+    const padX = w*.12, padY = h*.12;
+    const sx = Math.max(0, x-padX);
+    const sy = Math.max(0, y-padY);
+    const sw = Math.min(video.videoWidth-sx, w+padX*2);
+    const sh = Math.min(video.videoHeight-sy, h+padY*2);
+    if(sw < 5 || sh < 5) return false;
+    cropCanvas.width = Math.round(sw);
+    cropCanvas.height = Math.round(sh);
+    cropCtx.drawImage(video,sx,sy,sw,sh,0,0,cropCanvas.width,cropCanvas.height);
+    return true;
+  }
+
+  function parseLabel(text){
+    const clean = text.replace(/\s+/g,' ').trim();
+    // Heuristik sederhana: cari ukuran/isi bersih yang tercetak.
+    const sizeMatch = clean.match(/\b\d+(?:[.,]\d+)?\s?(?:ml|mL|ML|liter|litre|L|kg|g|mg|cm|mm|inch|in)\b/i);
+    $('brand').textContent = clean ? clean.slice(0,90) : 'Tulisan tidak terbaca';
+    $('size').textContent = sizeMatch ? sizeMatch[0] : 'Tidak ditemukan';
+  }
+
+  async function readOCR(){
+    if(!latestPredictions.length){
+      setStatus('DETEKSI OBJEK DULU');
+      return;
+    }
+    $('ocrButton').disabled = true;
+    $('ocrButton').textContent = 'MEMBACA...';
+    try{
+      setLoading(true, 'Membaca tulisan pada objek...');
+      if(!getCropForPrimary()){
+        throw new Error('Tidak bisa mengambil gambar objek.');
+      }
+      if(!ocrWorker){
+        ocrWorker = await Tesseract.createWorker('eng');
+      }
+      const result = await ocrWorker.recognize(cropCanvas);
+      parseLabel(result.data.text || '');
+      setStatus('OCR SELESAI');
+    }catch(err){
+      console.error(err);
+      $('brand').textContent = 'Gagal membaca label';
+      $('size').textContent = 'Tidak diketahui';
+      setStatus('OCR GAGAL');
+    }finally{
+      setLoading(false);
+      $('ocrButton').disabled = false;
+      $('ocrButton').textContent = 'BACA LABEL (OCR)';
+    }
+  }
+
+  async function switchCamera(){
+    if(!stream) return;
+    running = false;
+    cancelAnimationFrame(animationId);
+    facing = facing === 'environment' ? 'user' : 'environment';
+    try{
+      await openCamera();
+      running = true;
+      loop();
+    }catch(err){
+      console.error(err);
+      setStatus('GAGAL GANTI KAMERA');
+      running = true;
+      loop();
+    }
+  }
+
+  $('startButton').addEventListener('click', start);
+  $('ocrButton').addEventListener('click', readOCR);
+  $('switchButton').addEventListener('click', switchCamera);
+
+  addEventListener('pagehide', () => {
+    running = false;
+    cancelAnimationFrame(animationId);
+    if(stream) stream.getTracks().forEach(t => t.stop());
+    if(ocrWorker) ocrWorker.terminate();
+  });
+})();
+</script>
+</body>
+</html>
